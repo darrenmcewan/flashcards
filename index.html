@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashcards</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main>
+    <section id="input-view" class="view">
+      <h1>Flashcards</h1>
+      <p class="hint">
+        One card per line. First comma splits term from definition.<br />
+        Example: <code>bonjour,hello, good day</code>
+      </p>
+
+      <textarea
+        id="paste-area"
+        placeholder="term,definition&#10;another term,its definition"
+        rows="10"
+      ></textarea>
+
+      <div class="row">
+        <label class="file-label">
+          Or upload a .csv / .txt file
+          <input id="file-input" type="file" accept=".csv,.txt,text/csv,text/plain" />
+        </label>
+      </div>
+
+      <div class="row">
+        <label>
+          <input id="direction-toggle-input" type="checkbox" />
+          Show definition first
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="start-btn" type="button">Start Quiz</button>
+      </div>
+    </section>
+
+    <section id="quiz-view" class="view hidden">
+      <div id="card" class="card" role="button" tabindex="0" aria-label="Flashcard, click to flip">
+        <div id="card-text"></div>
+      </div>
+
+      <div class="row controls">
+        <button id="prev-btn" type="button" aria-label="Previous card">&larr; Prev</button>
+        <button id="flip-btn" type="button">Flip</button>
+        <button id="next-btn" type="button" aria-label="Next card">Next &rarr;</button>
+      </div>
+
+      <div class="row meta">
+        <span id="position-indicator">0 / 0</span>
+        <label>
+          <input id="direction-toggle-quiz" type="checkbox" />
+          Definition first
+        </label>
+        <button id="new-deck-btn" type="button">New Deck</button>
+      </div>
+
+      <p class="hint">Shortcuts: <kbd>Space</kbd> flip · <kbd>&larr;</kbd> / <kbd>&rarr;</kbd> navigate</p>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
