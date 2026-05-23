@@ -1,4 +1,4 @@
-# Flashcards
+# [Flashcards site](https://darrenmcewan.github.io/flashcards/)
 
 A tiny zero-dependency flashcard quizzer. One HTML file, one CSS file, one JS file. Hostable on GitHub Pages.
 
